@@ -1,0 +1,127 @@
+"""Gym-approved exercise library and plan templates used for seeding and for the deterministic planner.
+
+Rules encoded here:
+- An exercise's sets, reps and rest are NOT stored in the library, so they are never shown for library exercises.
+- Only approved templates may carry sets, reps and rest; those values come from the template itself.
+- Every template item must reference a library exercise whose level is at or below the template level.
+"""
+
+LEVEL_RANK = {"beginner": 1, "intermediate": 2, "advanced": 3}
+
+EXERCISES: list[dict] = [
+    {"slug": "bodyweight-squat", "name": "Bodyweight squat", "muscle_group": "legs", "equipment": "bodyweight", "level": "beginner",
+     "explanation": "Stand with feet about shoulder-width apart. Sit the hips back and down as if reaching for a chair, then stand tall again. Keep the chest up and the heels on the floor."},
+    {"slug": "glute-bridge", "name": "Glute bridge", "muscle_group": "glutes", "equipment": "bodyweight", "level": "beginner",
+     "explanation": "Lie on your back with knees bent and feet flat. Lift the hips until the body forms a straight line from shoulders to knees, squeeze the glutes at the top, then lower slowly."},
+    {"slug": "wall-push-up", "name": "Wall push-up", "muscle_group": "chest", "equipment": "bodyweight", "level": "beginner",
+     "explanation": "Stand facing a wall with hands at shoulder height. Bend the elbows to bring the chest toward the wall, then press back to the start. Keep the body in one straight line."},
+    {"slug": "incline-push-up", "name": "Incline push-up", "muscle_group": "chest", "equipment": "bodyweight", "level": "beginner",
+     "explanation": "Place the hands on a sturdy table or bench a little wider than shoulder-width. Lower the chest toward the edge, then press away. A higher surface makes the movement easier."},
+    {"slug": "push-up", "name": "Push-up", "muscle_group": "chest", "equipment": "bodyweight", "level": "intermediate",
+     "explanation": "Hands under the shoulders, body in a straight line from head to heels. Lower the chest toward the floor with elbows at about 45 degrees, then press back up."},
+    {"slug": "table-row", "name": "Table row", "muscle_group": "back", "equipment": "bodyweight", "level": "intermediate",
+     "explanation": "Lie under a sturdy table and grip its edge. Keep the body straight and pull the chest toward the edge by driving the elbows back. Lower with control."},
+    {"slug": "plank", "name": "Plank", "muscle_group": "core", "equipment": "bodyweight", "level": "beginner",
+     "explanation": "Support the body on forearms and toes with the body in a straight line. Brace the stomach and breathe steadily. Stop if the lower back starts to sag."},
+    {"slug": "dead-bug", "name": "Dead bug", "muscle_group": "core", "equipment": "bodyweight", "level": "beginner",
+     "explanation": "Lie on your back with arms reaching up and knees over hips. Slowly lower the opposite arm and leg toward the floor while keeping the lower back gently pressed down, then switch sides."},
+    {"slug": "bird-dog", "name": "Bird dog", "muscle_group": "core", "equipment": "bodyweight", "level": "beginner",
+     "explanation": "Start on hands and knees. Extend one arm forward and the opposite leg back, keeping the hips level and the back flat. Return to start and switch sides."},
+    {"slug": "reverse-lunge", "name": "Reverse lunge", "muscle_group": "legs", "equipment": "bodyweight", "level": "beginner",
+     "explanation": "Stand tall, step one foot back and lower the back knee toward the floor. Push through the front foot to return to standing. Keep the torso upright."},
+    {"slug": "cat-cow", "name": "Cat-cow", "muscle_group": "mobility", "equipment": "bodyweight", "level": "beginner",
+     "explanation": "On hands and knees, alternate between arching the back and rounding the spine in a slow, easy rhythm. Move with your breath."},
+    {"slug": "world-greatest-stretch", "name": "World's greatest stretch", "muscle_group": "mobility", "equipment": "bodyweight", "level": "beginner",
+     "explanation": "From a lunge, place the hand inside the front foot, rotate the chest toward the front leg and reach up. Hold briefly, then return and switch sides."},
+    {"slug": "burpee", "name": "Burpee", "muscle_group": "full_body", "equipment": "bodyweight", "level": "intermediate",
+     "explanation": "Squat down, place the hands on the floor, jump or step the feet back to a plank, return the feet in, then stand and jump up with arms overhead."},
+    {"slug": "mountain-climber", "name": "Mountain climber", "muscle_group": "cardio", "equipment": "bodyweight", "level": "intermediate",
+     "explanation": "From a high plank, drive one knee toward the chest, then switch legs in a steady running motion while keeping the hips low and the back flat."},
+    {"slug": "pull-up", "name": "Pull-up", "muscle_group": "back", "equipment": "pull_up_bar", "level": "advanced",
+     "explanation": "Hang from a bar with hands a little wider than shoulder-width. Pull the chest toward the bar by drawing the elbows down, then lower with control to a full hang."},
+    {"slug": "dumbbell-goblet-squat", "name": "Dumbbell goblet squat", "muscle_group": "legs", "equipment": "dumbbell", "level": "beginner",
+     "explanation": "Hold one dumbbell vertically at the chest. Squat down with the elbows inside the knees, keep the chest up, then stand back up."},
+    {"slug": "dumbbell-row", "name": "Dumbbell row", "muscle_group": "back", "equipment": "dumbbell", "level": "beginner",
+     "explanation": "Place one hand and knee on a bench. With the other hand holding a dumbbell, pull the weight toward the hip with the elbow close to the body, then lower with control."},
+    {"slug": "dumbbell-curl", "name": "Dumbbell curl", "muscle_group": "arms", "equipment": "dumbbell", "level": "beginner",
+     "explanation": "Stand with a dumbbell in each hand, palms forward. Keep the elbows still at your sides and curl the weights toward the shoulders, then lower slowly."},
+    {"slug": "dumbbell-shoulder-press", "name": "Dumbbell shoulder press", "muscle_group": "shoulders", "equipment": "dumbbell", "level": "intermediate",
+     "explanation": "Sit or stand with dumbbells at shoulder height, palms forward. Press the weights overhead until the arms are straight, then lower back to the shoulders."},
+    {"slug": "dumbbell-bench-press", "name": "Dumbbell bench press", "muscle_group": "chest", "equipment": "dumbbell", "level": "intermediate",
+     "explanation": "Lie on a bench, or on the floor if no bench is available, holding a dumbbell in each hand over the chest. Lower the weights until the elbows reach about bench height, then press up."},
+    {"slug": "romanian-deadlift", "name": "Romanian deadlift", "muscle_group": "legs", "equipment": "dumbbell", "level": "intermediate",
+     "explanation": "Hold dumbbells in front of the thighs. Push the hips back with a soft knee bend and lower the weights along the legs until a stretch is felt in the hamstrings, then drive the hips forward to stand."},
+    {"slug": "resistance-band-pull-apart", "name": "Band pull-apart", "muscle_group": "shoulders", "equipment": "resistance_band", "level": "beginner",
+     "explanation": "Hold a resistance band at shoulder height with arms straight. Pull the band apart by moving the hands out to the sides, squeezing the shoulder blades together, then return slowly."},
+    {"slug": "banded-lateral-walk", "name": "Banded lateral walk", "muscle_group": "glutes", "equipment": "resistance_band", "level": "beginner",
+     "explanation": "Place a band around the thighs or ankles, stand in a slight squat and step sideways, keeping tension on the band and the toes forward."},
+    {"slug": "kettlebell-goblet-squat", "name": "Kettlebell goblet squat", "muscle_group": "legs", "equipment": "kettlebell", "level": "beginner",
+     "explanation": "Hold a kettlebell by the horns at the chest. Squat down with the elbows inside the knees, keep the chest tall, then stand back up."},
+    {"slug": "kettlebell-swing", "name": "Kettlebell swing", "muscle_group": "glutes", "equipment": "kettlebell", "level": "intermediate",
+     "explanation": "Hinge at the hips with a flat back and a kettlebell between the legs. Snap the hips forward to swing the bell to chest height, letting the arms guide it. The power comes from the hips, not the arms."},
+    {"slug": "barbell-back-squat", "name": "Barbell back squat", "muscle_group": "legs", "equipment": "barbell", "level": "advanced",
+     "explanation": "Rest a barbell across the upper back. Brace the core, sit down and back between the hips, keeping the chest up and the knees tracking over the toes, then stand back up."},
+    {"slug": "barbell-deadlift", "name": "Barbell deadlift", "muscle_group": "back", "equipment": "barbell", "level": "advanced",
+     "explanation": "Stand with the bar over mid-foot, hinge down and grip it just outside the legs. Keep the back flat and drive through the floor to stand tall, then lower the bar with control."},
+    {"slug": "barbell-bench-press", "name": "Barbell bench press", "muscle_group": "chest", "equipment": "barbell", "level": "intermediate",
+     "explanation": "Lie on a bench with feet flat and grip the bar slightly wider than shoulder-width. Lower it to the mid-chest under control, then press it back up. Use a spotter or safety arms."},
+    {"slug": "lat-pulldown", "name": "Lat pulldown", "muscle_group": "back", "equipment": "machine", "level": "beginner",
+     "explanation": "Sit at the pulldown machine and grip the bar wider than shoulder-width. Pull the bar down toward the upper chest while keeping the torso still, then let it rise under control."},
+    {"slug": "leg-press", "name": "Leg press", "muscle_group": "legs", "equipment": "machine", "level": "beginner",
+     "explanation": "Sit in the leg press with the back flat against the pad. Lower the platform until the knees are comfortably bent, then press through the whole foot back to a near-straight leg without locking the knees."},
+    {"slug": "machine-leg-curl", "name": "Seated leg curl", "muscle_group": "legs", "equipment": "machine", "level": "beginner",
+     "explanation": "Sit in the leg curl machine and adjust the pad to rest just above the ankles. Curl the heels toward the seat, then return slowly."},
+    {"slug": "seated-cable-row", "name": "Seated cable row", "muscle_group": "back", "equipment": "cable", "level": "beginner",
+     "explanation": "Sit with feet on the platform and knees slightly bent. Pull the handle to the lower ribs, squeezing the shoulder blades together, then return with a controlled stretch."},
+    {"slug": "cable-chest-press", "name": "Cable chest press", "muscle_group": "chest", "equipment": "cable", "level": "beginner",
+     "explanation": "Stand in the middle of a cable station holding a handle in each hand at chest height. Press forward until the arms are nearly straight, then return slowly."},
+    {"slug": "cable-face-pull", "name": "Cable face pull", "muscle_group": "shoulders", "equipment": "cable", "level": "beginner",
+     "explanation": "Set a rope handle at about face height. Pull the rope toward the face, separating the hands and keeping the elbows high, then return with control."},
+    {"slug": "treadmill-walk", "name": "Treadmill walk", "muscle_group": "cardio", "equipment": "cardio_machine", "level": "beginner",
+     "explanation": "Walk at a pace where you can talk in full sentences. Hold the rails only for balance. Increase the time or the incline gradually."},
+    {"slug": "stationary-bike", "name": "Stationary bike", "muscle_group": "cardio", "equipment": "cardio_machine", "level": "beginner",
+     "explanation": "Sit tall on the bike and pedal at a steady, comfortable effort. Adjust the seat so the knee keeps a slight bend at the bottom of each pedal stroke."},
+    {"slug": "rowing-machine", "name": "Rowing machine", "muscle_group": "cardio", "equipment": "cardio_machine", "level": "intermediate",
+     "explanation": "Push with the legs first, then lean back slightly and pull the handle to the lower ribs. Reverse the order on the way back: arms, body, then knees."},
+]
+
+# Each template: name, level, goal, minutes, equipment note, and blocks of (exercise_slug, sets, reps, rest_seconds)
+# One block per training day. sets/reps/rest are the template's own prescription, shown only for template plans.
+TEMPLATES: list[dict] = [
+    {"name": "Foundation Full Body (bodyweight)", "level": "beginner", "goal": "general_fitness", "minutes": 40, "blocks": [
+        [("bodyweight-squat", 2, "10", 60), ("incline-push-up", 2, "8-10", 60), ("glute-bridge", 2, "12", 45), ("dead-bug", 2, "8 each side", 45)],
+        [("reverse-lunge", 2, "8 each leg", 60), ("wall-push-up", 2, "10", 60), ("bird-dog", 2, "8 each side", 45), ("plank", 3, "20 seconds", 45)],
+        [("glute-bridge", 3, "12", 45), ("incline-push-up", 3, "8-10", 60), ("bodyweight-squat", 3, "10", 60), ("cat-cow", 2, "10", 30)],
+    ]},
+    {"name": "Dumbbell Starter", "level": "beginner", "goal": "general_fitness", "minutes": 45, "blocks": [
+        [("dumbbell-goblet-squat", 3, "10", 60), ("dumbbell-row", 3, "10 each arm", 60), ("dumbbell-curl", 2, "12", 45), ("plank", 2, "20 seconds", 45)],
+        [("glute-bridge", 3, "12", 45), ("dumbbell-row", 3, "10 each arm", 60), ("resistance-band-pull-apart", 2, "15", 30), ("dead-bug", 2, "8 each side", 45)],
+        [("dumbbell-goblet-squat", 3, "8", 60), ("incline-push-up", 3, "8", 60), ("dumbbell-curl", 2, "12", 45), ("bird-dog", 2, "8 each side", 30)],
+    ]},
+    {"name": "Gym Machine Confidence", "level": "beginner", "goal": "general_fitness", "minutes": 50, "blocks": [
+        [("leg-press", 3, "12", 75), ("lat-pulldown", 3, "10-12", 75), ("cable-chest-press", 2, "12", 60), ("plank", 2, "20 seconds", 45)],
+        [("machine-leg-curl", 3, "12", 60), ("seated-cable-row", 3, "10-12", 75), ("cable-face-pull", 2, "15", 45), ("bird-dog", 2, "8 each side", 30)],
+        [("leg-press", 3, "10", 75), ("cable-chest-press", 3, "10", 60), ("lat-pulldown", 2, "12", 60), ("glute-bridge", 2, "12", 45)],
+    ]},
+    {"name": "Mobility and Recovery", "level": "beginner", "goal": "mobility", "minutes": 25, "blocks": [
+        [("cat-cow", 2, "10", 30), ("world-greatest-stretch", 2, "5 each side", 30), ("treadmill-walk", 1, "20 minutes", 0)],
+        [("bird-dog", 2, "8 each side", 30), ("glute-bridge", 2, "12", 30), ("stationary-bike", 1, "15 minutes", 0)],
+    ]},
+    {"name": "Intermediate Upper and Lower", "level": "intermediate", "goal": "strength", "minutes": 55, "blocks": [
+        [("dumbbell-bench-press", 4, "8-10", 90), ("dumbbell-row", 4, "8-10", 90), ("dumbbell-shoulder-press", 3, "10", 60), ("dumbbell-curl", 2, "12", 45)],
+        [("romanian-deadlift", 4, "8", 90), ("reverse-lunge", 3, "10 each leg", 60), ("glute-bridge", 3, "12", 60), ("plank", 3, "40 seconds", 45)],
+        [("push-up", 3, "10-12", 60), ("table-row", 3, "8-10", 60), ("dumbbell-shoulder-press", 3, "8-10", 75), ("dumbbell-curl", 2, "10-12", 45)],
+        [("romanian-deadlift", 3, "10", 60), ("reverse-lunge", 3, "8 each leg", 60), ("dead-bug", 3, "10 each side", 45), ("mountain-climber", 3, "30 seconds", 45)],
+    ]},
+    {"name": "Fat Loss Circuit", "level": "intermediate", "goal": "fat_loss", "minutes": 40, "blocks": [
+        [("burpee", 3, "8", 45), ("bodyweight-squat", 3, "15", 30), ("incline-push-up", 3, "10", 30), ("mountain-climber", 3, "30 seconds", 30)],
+        [("treadmill-walk", 1, "15 minutes", 0), ("reverse-lunge", 3, "10 each leg", 45), ("plank", 3, "30 seconds", 30), ("cat-cow", 2, "10", 30)],
+        [("burpee", 3, "8", 45), ("glute-bridge", 3, "15", 30), ("push-up", 3, "8-10", 45), ("rowing-machine", 1, "10 minutes", 0)],
+    ]},
+    {"name": "Advanced Barbell Strength", "level": "advanced", "goal": "strength", "minutes": 70, "blocks": [
+        [("barbell-back-squat", 5, "5", 180), ("barbell-bench-press", 4, "6", 120), ("pull-up", 3, "6-8", 90), ("plank", 3, "45 seconds", 60)],
+        [("barbell-deadlift", 4, "5", 180), ("dumbbell-shoulder-press", 3, "8", 90), ("seated-cable-row", 3, "10", 75), ("cable-face-pull", 3, "12", 60)],
+        [("barbell-bench-press", 4, "8", 120), ("pull-up", 3, "AMRAP", 90), ("dumbbell-curl", 2, "10", 60), ("dead-bug", 3, "10 each side", 45)],
+        [("barbell-back-squat", 4, "8", 120), ("romanian-deadlift", 4, "8", 90), ("kettlebell-swing", 3, "15", 60), ("mountain-climber", 3, "40 seconds", 45)],
+    ]},
+]

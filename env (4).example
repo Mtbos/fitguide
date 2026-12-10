@@ -1,0 +1,6 @@
+# ---- FitGuide frontend environment reference ----
+# NEXT_PUBLIC_* values are visible in the browser and are baked in at build time.
+# Never put secrets, API keys or model keys in this file.
+
+# URL of the FastAPI backend that the browser calls.
+NEXT_PUBLIC_API_URL=http://localhost:8000
